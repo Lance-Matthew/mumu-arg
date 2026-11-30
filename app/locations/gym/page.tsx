@@ -20,9 +20,8 @@ const plexMono = IBM_Plex_Mono({
 
 const YELLOW = "#ffe793";
 
-// Cloudflare Stream HLS manifest for the "Tour with Ali" video
-const TOUR_VIDEO_SRC =
-  "https://customer-eie2vf4vq58r59xg.cloudflarestream.com/df6ebfe80d979f49b7a7ab2328dc5c70/manifest/video.m3u8";
+const TOUR_VIDEO_URL =
+  "https://drive.google.com/file/d/1LTemFN9ujXXZZUJvGOYiH8stsE91NQXA/view?usp=drive_link";
 
 function GreenHeading({
   children,
@@ -316,7 +315,7 @@ export default function SportsCenterPage() {
             </div>
           </div>
 
-          <VideoFrame src={TOUR_VIDEO_SRC} />
+          <VideoFrame href={TOUR_VIDEO_URL} />
 
           {/* Back to Campus Map button — centered below the video frame, 2-beat bounce every 5s */}
           <div className="mt-8 flex w-full justify-center">

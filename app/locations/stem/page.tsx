@@ -22,8 +22,8 @@ const plexMono = IBM_Plex_Mono({
 
 const YELLOW = "#ffe793";
 
-const TOUR_VIDEO_SRC =
-  "https://customer-eie2vf4vq58r59xg.cloudflarestream.com/03764177b363747f971af6564c446d51/manifest/video.m3u8";
+const TOUR_VIDEO_URL =
+  "https://drive.google.com/file/d/1_L8dYQuQAk7FUe_v_8QbQg5yW1BwWVlY/view?usp=sharing";
 
 function CreamHeading({
   children,
@@ -424,7 +424,7 @@ export default function StemPage() {
             </div>
           </div>
 
-          <VideoFrame src={TOUR_VIDEO_SRC} />
+          <VideoFrame href={TOUR_VIDEO_URL} />
         </div>
       </section>
 

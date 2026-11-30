@@ -28,21 +28,10 @@ const extrude = Array.from({ length: 18 }, (_, i) => `${((i + 1) * 0.0161).toFix
 
 const YELLOW = "#ffe793";
 
-const TOUR_VIDEO_SRC =
-  "https://customer-eie2vf4vq58r59xg.cloudflarestream.com/36b33cf2706c82f345d13256059dba82/manifest/video.m3u8";
-
-/** Pull the video UID out of a Cloudflare Stream manifest URL. */
-function extractUid(src: string): string | null {
-  const match = src.match(/cloudflarestream\.com\/([a-f0-9]+)\/manifest\//i);
-  return match ? match[1] : null;
-}
+const TOUR_VIDEO_URL =
+  "https://drive.google.com/file/d/1z0XNyzzGjG9uZKZ8qyQCFBmF0zhyICU0/view?usp=drive_link";
 
 function RetroTVPlayer() {
-  const uid = extractUid(TOUR_VIDEO_SRC);
-  const iframeSrc = uid
-    ? `https://customer-eie2vf4vq58r59xg.cloudflarestream.com/${uid}/iframe`
-    : TOUR_VIDEO_SRC;
-
   return (
     <div className="w-full max-w-md mx-auto md:max-w-none md:mx-0">
       <div className="tv-scale-wrap">
@@ -60,14 +49,17 @@ function RetroTVPlayer() {
           <div className="handheld-tv p-5 md:p-6">
             <div className="handheld-tv__bezel p-3 md:p-4">
               <div className="handheld-tv__screen aspect-video bg-black group relative overflow-hidden">
-                <iframe
-                  src={iframeSrc}
-                  className="absolute inset-0 h-full w-full"
-                  style={{ border: "none" }}
-                  allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                  allowFullScreen
-                  title="Tour video"
-                />
+                <a
+                  href={TOUR_VIDEO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Play tour video"
+                  className="absolute inset-0 z-10 flex items-center justify-center"
+                >
+                  <span className="tv-play-button" aria-hidden="true">
+                    <span className="tv-play-button__triangle" />
+                  </span>
+                </a>
               </div>
             </div>
 
@@ -344,6 +336,31 @@ export default function Home() {
           box-shadow: inset -2px -2px 0 #6b6b6b, inset 2px 2px 0 #ffffff, 0 3px 0 #000;
         }
 
+        .tv-play-button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 72px;
+          height: 72px;
+          border-radius: 9999px;
+          border: 3px solid #000;
+          background: radial-gradient(circle at 35% 30%, #ffe793, #ffd23f 70%, #c9a227 100%);
+          box-shadow: inset -2px -2px 0 #c9a227, inset 2px 2px 0 #fff6cc, 0 4px 0 #000;
+          transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .tv-play-button__triangle {
+          display: block;
+          width: 0;
+          height: 0;
+          margin-left: 6px;
+          border-top: 13px solid transparent;
+          border-bottom: 13px solid transparent;
+          border-left: 20px solid #000;
+        }
+        a:hover .tv-play-button { transform: scale(1.08); filter: brightness(1.05); }
+        a:active .tv-play-button { transform: scale(0.96); box-shadow: inset 2px 2px 0 #c9a227, inset -2px -2px 0 #fff6cc, 0 2px 0 #000; }
+        a:focus-visible .tv-play-button { outline: 3px solid #4cc2ff; outline-offset: 4px; }
+
         .tv-scale-wrap { transform: scale(1); transform-origin: center center; }
         @media (min-width: 768px) { .tv-scale-wrap { transform: scale(1.05); } }
         @media (min-width: 1024px) { .tv-scale-wrap { transform: scale(1.0); } }
@@ -353,6 +370,9 @@ export default function Home() {
           .anim-path-1, .anim-path-2, .anim-path-3,
           .inline-hamburger { animation: none; }
           .slide-up-anim { transition: none; transform: none; }
+          .tv-play-button { transition: none; }
+          a:hover .tv-play-button,
+          a:active .tv-play-button { transform: none; }
         }
       `}</style>
 

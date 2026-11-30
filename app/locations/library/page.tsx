@@ -20,9 +20,8 @@ const plexMono = IBM_Plex_Mono({
 
 const YELLOW = "#ffe793";
 
-// Cloudflare Stream HLS manifest for the "Tour with Ali" video
-const TOUR_VIDEO_SRC =
-  "https://customer-eie2vf4vq58r59xg.cloudflarestream.com/53cbfe80acd5d3d957a11eccd00152b1/manifest/video.m3u8";
+const TOUR_VIDEO_URL =
+  "https://drive.google.com/file/d/1-UCXPpQbbDPewqbAo8zfbzlOb8LgeYDy/view?usp=drive_link";
 
 function BlueHeading({
   children,
@@ -57,8 +56,6 @@ const ShapeAnimations = () => (
     @keyframes path-triangle { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-15px, -15px); } 66% { transform: translate(15px, -15px); } }
     @keyframes path-diamond { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(10px, -12px); } 50% { transform: translate(20px, 0); } 75% { transform: translate(10px, 12px); } }
 
-    /* Two upward hops per 5s cycle, then a pause.
-       Uses translateY only (no scale) so the button stays pixel-crisp. */
     @keyframes bounce2beat {
       0%   { transform: translateY(0); }
       3%   { transform: translateY(-8px); }
@@ -75,6 +72,40 @@ const ShapeAnimations = () => (
     .anim-path-2 { animation: path-triangle 5s linear infinite; }
     .anim-path-3 { animation: path-diamond 4.5s linear infinite; }
     .anim-pulse-5 { animation: bounce2beat 5s ease-in-out infinite; will-change: transform; }
+
+    .tv-play-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 9999px;
+      border: 3px solid #000;
+      background: radial-gradient(circle at 35% 30%, #ffe793, #ffd23f 70%, #c9a227 100%);
+      box-shadow: inset -2px -2px 0 #c9a227, inset 2px 2px 0 #fff6cc, 0 4px 0 #000;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .tv-play-button__triangle {
+      display: block;
+      width: 0;
+      height: 0;
+      margin-left: 6px;
+      border-top: 13px solid transparent;
+      border-bottom: 13px solid transparent;
+      border-left: 20px solid #000;
+    }
+    a:hover .tv-play-button { transform: scale(1.08); filter: brightness(1.05); }
+    a:active .tv-play-button { transform: scale(0.96); box-shadow: inset 2px 2px 0 #c9a227, inset -2px -2px 0 #fff6cc, 0 2px 0 #000; }
+    a:focus-visible .tv-play-button { outline: 3px solid #4cc2ff; outline-offset: 4px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-wiggle-1, .anim-wiggle-2, .anim-wiggle-3,
+      .anim-path-1, .anim-path-2, .anim-path-3,
+      .anim-pulse-5 { animation: none; }
+      .tv-play-button { transition: none; }
+      a:hover .tv-play-button,
+      a:active .tv-play-button { transform: none; }
+    }
   `}</style>
 );
 
@@ -339,7 +370,7 @@ export default function LibraryPage() {
             </div>
           </div>
 
-          <VideoFrame src={TOUR_VIDEO_SRC} />
+          <VideoFrame href={TOUR_VIDEO_URL} />
 
           {/* Back to Campus Map button — centered below the video frame, 2-beat bounce every 5s */}
           <div className="mt-8 flex w-full justify-center">

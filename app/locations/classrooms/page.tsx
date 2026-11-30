@@ -20,8 +20,8 @@ const plexMono = IBM_Plex_Mono({
 
 const YELLOW = "#ffe793";
 
-const TOUR_VIDEO_SRC =
-  "https://customer-eie2vf4vq58r59xg.cloudflarestream.com/ea8b51812b1af47eedf1db3a6aab0a8e/manifest/video.m3u8";
+const TOUR_VIDEO_URL =
+  "https://drive.google.com/file/d/1XZpwy9zfV4s8jowY0qPHJascUqLS-E5x/view?usp=sharing";
 
 function CreamHeading({
   children,
@@ -412,7 +412,7 @@ export default function ClassroomsPage() {
             </div>
           </div>
 
-          <VideoFrame src={TOUR_VIDEO_SRC} />
+          <VideoFrame href={TOUR_VIDEO_URL} />
 
           <div className="mt-8 flex w-full justify-center">
             <Link
